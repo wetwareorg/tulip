@@ -1,0 +1,10 @@
+{"body":{"offered":[{"id":"age","label":"age"},{"id":"machine","label":"machine"},{"id":"stop","label":"stop"}]},"cites":[],"kind":"hinge","seq":1,"world":"machine"}
+{"body":"You see the options [e1].","cites":[1],"kind":"chapter","seq":2,"world":"frame"}
+{"body":{"bits":1.585,"picked":"age"},"cites":[1],"kind":"choice","seq":3,"world":"human"}
+{"body":{"bits":15.169,"offered":{"domain":"mmddyyyy, 1900-2026, 14-digit square","size":36830},"picked":"11251966"},"cites":[3],"kind":"choice","seq":4,"world":"human"}
+{"body":{"derivation":"age","k":"12660673886515","seed":"reader","skill":"combine-lines"},"cites":[3,4],"kind":"key","seq":5,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:shakespeare-sonnets","params":{},"skill":"combine-lines"},"key":"12660673886515","text":"Lo! in the orient when the gracious light\nWho for thy self art so unprovident.\nThe argument all bare is of more worth\nThan when it hath my added praise beside!\nBut thou, contracted to thine own bright eyes,\nLook in your glass, and there appears a face\nThree April perfumes in three hot Junes burn’d,\nAnd gives thy pen both skill and argument.\nFair, kind, and true, is all my argument,\nFair, kind, and true, varying to other words;\nFor to no other pass my verses tend\nAnd sweets grown common lose their dear delight.\nSo thou, thyself out-going in thy noon,\nBecause I would not dull you with my song."},"cites":[5],"kind":"text","seq":6,"world":"machine"}
+{"body":{"offered":[{"id":"stop","label":"stop"}],"title":"Given the day you were born."},"cites":[6],"kind":"hinge","seq":7,"world":"machine"}
+{"body":"You read the incipit [e6] and see the next options [e7].","cites":[6,7],"kind":"chapter","seq":8,"world":"frame"}
+{"body":{"bits":0,"picked":"stop"},"cites":[7],"kind":"choice","seq":9,"world":"human"}
+{"body":"You close the book [e9].","cites":[9],"kind":"chapter","seq":10,"world":"frame"}

@@ -85,6 +85,7 @@ PROGRAM compose-frame(reader) {
     name the corpora it has read; name the first options;
   };
   HINGE { title: none, offered: [skill or seed options, "stop"] };
+  at a hinge offering tale entry: set hinge.node := "1"; offer "autopilot" beside "tale";
 
   LOOP WHILE incipits < frame.max_incipits {
     IF a heading is in force at this hinge THEN          # systems/fly-autopilot.md
@@ -92,6 +93,7 @@ PROGRAM compose-frame(reader) {
     ELSE choice := ASK reader;                           # world: human — THE EDGE
       IF choice.picked = "stop" THEN { CHAPTER closing; BREAK };
       IF agent produced choice THEN REFUSE self_choice;
+    IF choice.picked = "autopilot" THEN ENGAGE at tale entry per systems/fly-autopilot.md;
     IF choice.picked needs a Reader value THEN            # combine-lines digits | age | position
       value := ASK reader (Domain choice, cites choice);  # world: human, a second edge event
       IF value outside its domain THEN REFUSE bad_key; offer the hinge again;
@@ -141,14 +143,14 @@ A Reader starts a frame and gives a birthday. Events are abbreviated and roots o
 {"seq":1,"world":"machine","kind":"hinge","body":{"offered":[{"id":"age","label":"Give the day you were born"},{"id":"machine","label":"Let the machine pick a key"},{"id":"stop","label":"Close the book"}]},"cites":[]}
 {"seq":2,"world":"frame","kind":"chapter","body":"(chapter 1, below)","cites":[1]}
 {"seq":3,"world":"human","kind":"choice","body":{"picked":"age","bits":1.585},"cites":[1]}
-{"seq":4,"world":"human","kind":"choice","body":{"offered":{"domain":"mmddyyyy, 1900-2026, 14-digit square","size":36830},"picked":"11251966","bits":15.168},"cites":[3]}
+{"seq":4,"world":"human","kind":"choice","body":{"offered":{"domain":"mmddyyyy, 1900-2026, 14-digit square","size":36830},"picked":"11251966","bits":15.169},"cites":[3]}
 {"seq":5,"world":"machine","kind":"key","body":{"skill":"combine-lines","derivation":"age","seed":"reader","k":"12660673886515"},"cites":[3,4]}
 {"seq":6,"world":"machine","kind":"text","body":{"constraint":{"skill":"combine-lines","corpus":"corpus:shakespeare-sonnets"},"title":"Given the day you were born,","text":"(the 14 lines in skills/combine-lines.md §Worked example)"},"cites":[5]}
 {"seq":7,"world":"machine","kind":"hinge","body":{"title":"Given the day you were born,","offered":[{"id":"s7-poe","label":"Send the nouns seven places down Poe"},{"id":"tale","label":"Step into a tale that forks"},{"id":"stop","label":"Close the book"}]},"cites":[6]}
 {"seq":8,"world":"frame","kind":"chapter","body":"(chapter 3, below)","cites":[1,3,4,5,6,7]}
 ```
 
-The `age` pick selects the derivation; the birthday is the second Reader value, recorded as the Domain choice `e4`, before key `e5`.
+The `age` pick selects the derivation; the birthday is the second Reader value, recorded as the Domain choice `e4` with the pinned year bounds, before key `e5`.
 
 **Chapter 1** (`e2`)
 
@@ -168,10 +170,12 @@ The title sentence has begun: *Given the day you were born,* … Each later inci
 replay(trace):
     root := frame.root_empty
     for e in trace: root := hex(sha256(root || ehash(e)))         # T11
+    for each choice: verify bits by contract §2 against its traced offer and pins   # T5
     for each key event: re-derive from its cited choices          # T6
     for each text event: re-run engine(constraint, key); compare bytes   # T8, drift
     for each chapter: every [eN] exists and says what the chapter says     # T9, invention
-    between text events: at least one choice                       # T7, closed_loop
+    verify autopilot engagements and reflexes per systems/fly-autopilot.md   # T13
+    between text events: at least one choice or engaged reflex     # T7, closed_loop
 ```
 
 ## Citations

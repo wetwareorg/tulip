@@ -42,7 +42,7 @@ governor = "frame.json frame.max_incipits; it belongs to the frame, not the auto
 
 ## Contraindications
 
-- Never engage without a Reader `autopilot` pick and a heading (`unengaged`).
+- Never engage without a Reader `autopilot` pick and a heading, or at any tale node other than `"1"` (`unengaged`).
 - Never answer a hinge outside `traverse-tale`, a terminal hinge, or a hinge that asks for a Reader value such as a birthday or an offset (`unengaged`). Hand back.
 - Never let a reflex depend on the path, the visit count, the texts, the clock or the Reader's past picks (`stateful`).
 - Never answer a hinge at which the Reader has already picked (`unengaged`).
@@ -62,7 +62,7 @@ take = "the Reader's choice to end the flight, at any hinge"
 [dependent]
 reflexes = "one reflex event per tale hinge flown"
 flight = "nodes visited from engagement to hand-back"
-heading_bits = "log2(distinct flights the offered headings give with the incipits left)"
+heading_bits = "millibits(distinct flights the offered headings give with the incipits left) / 1000, per contract §2"
 
 [controlled]
 graph = "skills/traverse-tale.md, corpus:conte structure, fill corpus:kjv Genesis 1:n"
@@ -72,16 +72,16 @@ presets = "first = 0000000000000000000, second = 1111111111111111111"
 
 ### The program
 
-It runs inside the loop of `systems/compose-frame.md`, at the step where that loop would `ASK reader`.
+It runs inside the loop of `systems/compose-frame.md`, at the step where that loop would `ASK reader`. At tale entry, the offered `tale` and `autopilot` options start at node `"1"`; the entry hinge records that node.
 
 ```text { type: notebook.cell }
 PROGRAM fly-autopilot(reader, frame) {
-  ENGAGE {                                              # at a hinge that enters the tale
-    offer "tale" and "autopilot" beside the hinge's other options;
+  ENGAGE {                                              # offer autopilot only at tale entry, node "1"
     IF choice.picked = "autopilot" THEN {
+      IF entry_hinge.node != "1" THEN REFUSE unengaged;
       heading := ASK reader (Domain choice, frame.json autopilot.heading, cites choice);
       IF heading is not 19 digits over {0,1} THEN REFUSE bad_key; offer the hinge again;
-      heading.bits := log2(frame.json autopilot.flights[incipits left]);
+      heading.bits := millibits(frame.json autopilot.flights[incipits left]) / 1000;
       in_force := heading;
     }
   };
@@ -105,11 +105,11 @@ PROGRAM fly-autopilot(reader, frame) {
 }
 ```
 
-After a `reflex`, `compose-frame` continues exactly as after a `choice`: `derive` the key (the path so far, `seed: "reader"`, citing the reflex), run the Engine, emit the incipit and its hinge, write the frame chapter. A take ends the flight for the rest of the tale; flying again needs a new `autopilot` pick and a new heading.
+After a `reflex`, `compose-frame` continues exactly as after a `choice`: `derive` the key (the path so far, `seed: "reader"`, citing the reflex), run the Engine, emit the incipit and its hinge, write the frame chapter. A `take` ends the flight for the rest of that tale. Flying a new tale requires a new `autopilot` pick and heading at node `"1"`; attempts to engage at any other node are `unengaged`.
 
 ### Heading bits
 
-A heading has `2^19 = 524,288` values, but values that differ only at nodes the flight never reaches give the same flight, and a node met twice is answered the same way twice. Counting flights from node 1 until a terminal or the counter:
+A heading has `2^19 = 524,288` values, but values that differ only at nodes the flight never reaches give the same flight, and a node met twice is answered the same way twice. The table counts flights from the only engagement node, `"1"`, until a terminal or the counter, and rounds bits per contract §2:
 
 | Incipits left at engagement | Distinct flights | Heading bits | By hand (distinct walks) |
 |---|---|---|---|
@@ -140,7 +140,7 @@ The counts are in `frame.json` `autopilot.flights`, one for every number of inci
 A Reader opens a frame, engages the autopilot on the `first` preset, watches it circle, and takes the controls. Roots are omitted.
 
 ```json { type: notebook.cell }
-{"seq":1,"world":"machine","kind":"hinge","body":{"offered":[{"id":"tale","label":"Step into a tale that forks"},{"id":"autopilot","label":"Let the book walk the tale on a heading you set"},{"id":"stop","label":"Close the book"}]},"cites":[]}
+{"seq":1,"world":"machine","kind":"hinge","body":{"node":"1","offered":[{"id":"tale","label":"Step into a tale that forks"},{"id":"autopilot","label":"Let the book walk the tale on a heading you set"},{"id":"stop","label":"Close the book"}]},"cites":[]}
 {"seq":2,"world":"frame","kind":"chapter","body":"(chapter 1)","cites":[1]}
 {"seq":3,"world":"human","kind":"choice","body":{"picked":"autopilot","bits":1.585},"cites":[1]}
 {"seq":4,"world":"human","kind":"choice","body":{"offered":{"domain":"19 digits over {0,1}, digit n answers node n","size":524288},"picked":"0000000000000000000","bits":6.375},"cites":[3]}
@@ -183,6 +183,10 @@ The Reader takes (`e39`) and picks the second way (`e40`). Chapter 17 says so, n
 
 ```text { type: notebook.cell }
 replay-flight(trace):
+    for each heading H:
+        entry := the hinge cited by the Reader autopilot pick that H cites
+        entry.node = "1" and entry is a tale entry hinge                  # T13, unengaged
+        H.bits = millibits(frame.json autopilot.flights[incipits left at H]) / 1000   # T5
     for each reflex r:
         h := the hinge r cites; H := the heading r cites
         r.percept = { node: h.node, offered: ids of h.offered }           # P1, stateful
@@ -191,7 +195,6 @@ replay-flight(trace):
         no Reader choice cites h before r                                 # P6, unengaged
         no take cites H before r                                          # P2, unengaged
         h is a non-terminal traverse-tale hinge                           # P5, unengaged
-    H.bits = log2(frame.json autopilot.flights[incipits left at H])       # T5
 ```
 
 Shuffling the order of the earlier events, or deleting every text, must not change any reflex. If it does, the autopilot read something it may not (`stateful`).
@@ -213,6 +216,7 @@ Shuffling the order of the earlier events, or deleting every text, must not chan
 | Fly the `s7-poe` hinge, or the birthday value | `unengaged` |
 | Pick second at node 11 on the second visit "to break the loop" | `stateful` |
 | Keep flying after a `take` | `unengaged` |
+| Engage or re-engage at a tale node other than `"1"` | `unengaged` |
 | Chapter 15 says "You chose the first way again" | `invention` |
 | Report the heading as 19 bits, or a reflex as 1 | T5 |
 | Two incipits with only a key between them, no reflex or choice | `closed_loop` |

@@ -1,0 +1,9 @@
+{"body":{"offered":[{"id":"1","label":"1"},{"id":"stop","label":"stop"}]},"cites":[],"kind":"hinge","seq":1,"world":"machine"}
+{"body":"You see the options [e1].","cites":[1],"kind":"chapter","seq":2,"world":"frame"}
+{"body":{"bits":1,"picked":"1"},"cites":[1],"kind":"choice","seq":3,"world":"human"}
+{"body":{"k":1,"seed":"reader","skill":"substitute-lexeme"},"cites":[3],"kind":"key","seq":4,"world":"machine"}
+{"body":{"clamped":[0],"constraint":{"corpus":"corpus:raven","params":{"lexicon":"corpus:reference-lexicon"},"skill":"substitute-lexeme"},"key":1,"text":"dreary,\nwhile i pondered weak and weary"},"cites":[4],"kind":"text","seq":5,"world":"machine"}
+{"body":{"offered":[{"id":"stop","label":"stop"}],"title":"You keep the punctuation."},"cites":[5],"kind":"hinge","seq":6,"world":"machine"}
+{"body":"You read the incipit [e5] and see the next options [e6].","cites":[5,6],"kind":"chapter","seq":7,"world":"frame"}
+{"body":{"bits":0,"picked":"stop"},"cites":[6],"kind":"choice","seq":8,"world":"human"}
+{"body":"You close the book [e8].","cites":[8],"kind":"chapter","seq":9,"world":"frame"}

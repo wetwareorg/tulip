@@ -82,7 +82,7 @@ Option     = { id: String, label: String }                         # label shown
 Domain     = { domain: String, size: Integer }                     # a finite set too large to list
 Choice     = { offered: [Option] | Domain, picked: String, bits: Number }  # the edge
 Key        = derive(skill, [Choice])                               # deterministic; per skill file
-Text       = engine(Constraint, Key)                               # deterministic; bytes
+Text       = { constraint: Constraint | [Constraint], key: Key, text: String, clamped?: [Integer] }
 Hinge      = { title: String, node?: String, offered: [Option] }  # where an incipit breaks off
 Heading    = Choice with picked = a table over the envelope's nodes   # frame.json autopilot.heading
 Percept    = { node: String, offered: [String] }                   # one hinge, nothing else
@@ -99,15 +99,17 @@ Frame      = chapters(Trace)                                       # what the Re
 | `human` | `choice` | `Choice` | the hinge it answers |
 | `machine` | `reflex` | `Reflex` | the heading in force and the hinge it answers |
 | `machine` | `key` | `Key` with `seed: "reader"` or `seed: "machine"` | the choices or reflex it derives from |
-| `machine` | `text` | `{ constraint, key, text }` | the key event |
+| `machine` | `text` | `{ constraint, key, text, clamped? }` | the key event |
+
+When present, `clamped` lists the zero-based token indices where `substitute-lexeme` clamped a shift to the lexicon's last entry.
 
 ## §2 Two worlds and the edge
 
 - The **edge** is the set of `choice` events. It is precise: its capacity is a number of bits.
-- `bits(choice) = log2(number of distinct outcomes among offered)`. Two options that lead to the same place carry 0 bits. Queneau's tale has two such nodes (`skills/traverse-tale.md`); the Narrator must say so.
-- `edge(trace) = Σ bits(choice)`. `rule(trace)` is the selection fixed by the constraints. A Text is fully explained when every selection it makes is in one of the two.
+- For `k ≥ 1` distinct outcomes among the offered choices, `millibits(k) = floor(1000 * log2(k) + 0.5)` and `bits(choice) = millibits(k) / 1000`: exact half-up rounding to three decimal places. Equivalently, `millibits(k) = bit_length(k^2000) // 2`, where `bit_length` counts binary digits and `//` is integer division. Two options that lead to the same place carry 0 bits. Queneau's tale has two such nodes (`skills/traverse-tale.md`); the Narrator must say so.
+- `edge(trace) = Σ bits(choice)`, summing integer millibits before dividing by 1000. `rule(trace)` is the selection fixed by the constraints. A Text is fully explained when every selection it makes is in one of the two.
 - A `key` with `seed: "machine"` (the source's `computer_sonnet`, from `uuid1`) is allowed only when declared. It carries 0 Reader bits, and the Narrator names it as a clinamen: a swerve the Reader did not make.
-- A `reflex` carries 0 bits. The Reader's bits for a flight are the heading's, counted once, as `log2` of the distinct flights the offered headings give (`systems/fly-autopilot.md`).
+- A `reflex` carries 0 bits. The Reader's bits for a flight are the heading's, counted once, using `millibits(k) / 1000` for the number `k` of distinct flights the offered headings give (`systems/fly-autopilot.md`).
 - Ashby's law of requisite variety bounds the frame: a Text cannot vary more than `edge + rule` lets it. A frame whose texts vary more than that has a hidden source of choice (`pure_chance`).
 
 ## §3 Algebra
@@ -119,6 +121,7 @@ root(empty) = hex(sha256("tulip/1"))
 root(w · e) = hex(sha256(root(w) || ehash(e)))         # || joins two hex strings, hashed as UTF-8
 ```
 
+- **Trust & ordering boundary.** Against a trusted root for a known prefix, `root(w · e)` makes changes to the local append-only sequence tamper-evident. It does not establish external global ordering, prevent equivocation across forks, or prove that a choice came from a human rather than an agent (`self_choice`). Optional external anchoring (a signed Git commit or public timestamping) stays outside the local Engine kernel.
 - **Monoid.** Traces compose by concatenation; the empty trace is the identity. A frame is a prefix of every longer frame from the same choices.
 - **Determinism.** `engine` and `derive` are pure. Replaying the `choice` events of a trace against the same pins gives the same `text` bytes and the same root.
 - **Skills compose.** The output of one skill may be the input text of another inside one `text` event (for example S+7 over a combined sonnet); its `constraint` is then a list, applied left to right.
@@ -126,9 +129,9 @@ root(w · e) = hex(sha256(root(w) || ehash(e)))         # || joins two hex strin
 
 | Skill | Key | Space | Bits if the Reader picks all of it |
 |---|---|---|---|
-| `substitute-lexeme` | offset `n` | `1 ≤ n < \|L\|` | `log2(\|L\| − 1)` |
-| `combine-lines` | `k ∈ {0..r−1}^c` | `r^c` (10^14 for 10 × 14) | `c · log2 r` (46.5 for 10 × 14) |
-| `traverse-tale` | path from start to a terminal | paths in `G` | sum over visited nodes of `log2(distinct targets)` |
+| `substitute-lexeme` | offset `n` | `1 ≤ n < \|L\|` | `millibits(\|L\| − 1) / 1000` |
+| `combine-lines` | `k ∈ {0..r−1}^c` | `r^c` (10^14 for 10 × 14) | `millibits(r^c) / 1000` (46.507 for 10 × 14) |
+| `traverse-tale` | path from start to a terminal | paths in `G` | sum over visited nodes of `millibits(distinct targets) / 1000` |
 
 ## §4 Flow laws
 
@@ -166,9 +169,9 @@ Agents match on codes, never on message text. Refuse with the first failing code
 | `drift` | pinned bytes do not hash to `digest`, or a replay gives different bytes |
 | `ragged` | a matrix row has a different length from the others |
 | `bad_key` | a key is outside its skill's space, or has the wrong length |
-| `not_offered` | `picked` is not an offered option id |
+| `not_offered` | `picked` is not an offered option id, except an attempt to engage autopilot at a tale node other than `"1"` (`unengaged`) |
 | `self_choice` | an agent produced a `choice` event |
-| `unengaged` | a `reflex` with no heading in force, after a `take`, outside `frame.json` `autopilot.envelope`, at a terminal or a hinge that needs a Reader value, or at a hinge the Reader has already answered |
+| `unengaged` | an autopilot engagement or re-engagement at a tale node other than `"1"`; a `reflex` with no heading in force, after a `take` under that heading, outside `frame.json` `autopilot.envelope`, at a terminal or a hinge that needs a Reader value, or at a hinge the Reader has already answered |
 | `stateful` | a `reflex` whose `picked` is not `table(percept)`, or whose percept holds anything but the hinge's node and option ids |
 | `closed_loop` | two `text` events with no `choice` and no engaged `reflex` between, or a `text` fed back as a corpus without a `choice` |
 | `pure_chance` | selection in a `text` that no choice, rule or declared machine seed explains |
@@ -197,7 +200,7 @@ Agents match on codes, never on message text. Refuse with the first failing code
 | T2 | every matrix is rectangular after its recorded repair |
 | T3 | every key is inside its skill's space |
 | T4 | every `choice.picked` is in `choice.offered` and no agent produced it |
-| T5 | `choice.bits` equals `log2` of distinct outcomes |
+| T5 | `choice.bits` equals `millibits(k) / 1000` for `k` distinct outcomes (§2) |
 | T6 | every `text` cites its key; every key cites its choices or reflex, or declares `seed: "machine"` |
 | T7 | at least one `choice` or engaged `reflex` lies between any two `text` events |
 | T8 | replaying the choices gives byte-identical texts |
@@ -205,7 +208,37 @@ Agents match on codes, never on message text. Refuse with the first failing code
 | T10 | chapters alternate frame/machine, frame first; the frame ends with one closing frame chapter, which may directly follow a frame chapter only when the Reader's `stop` choice lies between them; hinge titles form one sentence |
 | T11 | the trace root follows §3 |
 | T12 | `edge + rule` explains every selection (no `pure_chance`) |
-| T13 | every `reflex` is `table(percept)` of the heading in force, inside the envelope, with no Reader choice at its hinge before it, and carries 0 bits |
+| T13 | every heading engages at tale node `"1"`; every `reflex` is `table(percept)` of the heading in force, inside the envelope, with no Reader choice at its hinge before it, and carries 0 bits |
+
+## §8 Portable trace and fork bundles
+
+A bundle is a standalone directory or archive. It contains:
+
+| Path | Contents |
+|---|---|
+| `trace.jsonl` | One core event per line, in trace order. |
+| `frame.json` | The exact pinned frame snapshot, including corpus digests, repairs and limits. |
+| `manifest.json` | The final `root`, the exact `tool_lock_sha256` of the bundled lockfile bytes, and, for a fork, optional `parent_root` (the parent prefix root at the branch point). Roots and digests use §3 lowercase hex. |
+| `tools.lock`, `replay/` | The replay tool lockfile and the local replay tools, rules and inputs it pins. Include only permitted inputs: admitted corpus bytes under [pin-sources.md](pin-sources.md) and the permitted shapes for structure-only sources, never their source files or prose. |
+| `meter.json` | Optional outer provenance record (§9). |
+
+Inspect or replay from the bundle without a hosted server: verify the lockfile hash and input pins, then replay under T1–T13 and compare the computed root with the manifest. To fork, copy the prefix through the chosen hinge and its pins into a new bundle and append new events there. A fork needs no parent download, and never edits the parent trace. Bundle metadata does not enter core events.
+
+**Governance and exchange.** Stewards amend `docs/pin-sources.md`, this contract and `frame.json` defaults through PR review, including corpus admissions and repairs. Running or forking a trace under existing pins needs no steward approval and does not amend those pins. The pinned `max_incipits`, `max_chapter_words` and closed `Option`/`Domain` sets are finite anti-spam boundaries on that exchange.
+
+## §9 Outer provenance and metering
+
+`meter.json`, if present, describes one run:
+
+```text { type: notebook.cell }
+Meter = { model_id: String, prompt_tokens: Integer, completion_tokens: Integer,
+          cpu_wall_ms: Number, trace_bytes: Integer, reader_choice_bits: Number,
+          reflex_count: Integer, refusal_cause?: String }
+```
+
+Counts and timings are nonnegative. `trace_bytes` counts the bytes of `trace.jsonl`; `reader_choice_bits` reports `edge(trace)` (§2); `reflex_count` counts `reflex` events. `refusal_cause` may name a refusal or retry cause. Token counts report model usage, not compute cost or Reader choice. Validate the sidecar separately: it never contributes to `choice.bits`, enters `ehash`, or affects deterministic T1–T13 replay.
+
+**Outer metering & tokenomics boundary.** No speculative or equity-like story or narrative tokens may be issued. The core Engine and T1–T13 replay remain `$0`, local and offline, permanently. Any future hosted endpoint, subject to the [kill gate](../README.md#org-boundaries--kill-gate), keeps anti-spam cooldowns or exact per-call utility metering (e.g. `x402`) outside the deterministic kernel.
 
 ## Citations
 

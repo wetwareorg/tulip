@@ -1,0 +1,45 @@
+{
+  "source": "Dreary,\nwhile I pondered weak and weary",
+  "tokens": [
+    {
+      "start": 0,
+      "end": 6,
+      "tag": "NN"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "tag": null
+    },
+    {
+      "start": 8,
+      "end": 13,
+      "tag": null
+    },
+    {
+      "start": 14,
+      "end": 15,
+      "tag": null
+    },
+    {
+      "start": 16,
+      "end": 24,
+      "tag": null
+    },
+    {
+      "start": 25,
+      "end": 29,
+      "tag": null
+    },
+    {
+      "start": 30,
+      "end": 33,
+      "tag": null
+    },
+    {
+      "start": 34,
+      "end": 39,
+      "tag": null
+    }
+  ]
+}

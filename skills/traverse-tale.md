@@ -49,7 +49,7 @@ picks = "one option id per visited non-terminal node, from the Reader"
 
 [dependent]
 path = "list of visited node ids"
-edge_bits = "sum of log2(distinct targets) over visited nodes"
+edge_bits = "sum of choice.bits over visited nodes, per contract §2"
 
 [controlled]
 graph = "corpus:conte structure, or another admitted graph"
@@ -90,7 +90,7 @@ loop:
         if pick = again: node := start; path += [start]; continue
         else: stop
     emit hinge (title, offered = out-edges of node)
-    wait for choice, or a reflex if a heading is in force; bits := log2(|distinct targets|), 0 for a reflex
+    wait for choice, or a reflex if a heading is in force; bits := millibits(|distinct targets|) / 1000, 0 for a reflex
     if pick is not first or second: refuse not_offered; offer again         # the source: "Ceci n'est pas un choix."
     node := target(pick); path += [node]
 at stop: emit text (the path, and the graph with the path marked)   # the source draws it with graphviz, path in green

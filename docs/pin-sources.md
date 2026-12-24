@@ -81,6 +81,12 @@ tulip's repair: split `poems[7][2]` after each comma into three lines. The repai
 
 A pin whose bytes no longer hash to `digest` is refused with `drift`.
 
+## Mirror and recovery
+
+Only byte artifacts for corpora with `status: "admit"` and `licence: "public-domain"` may be mirrored, and only when the entire artifact may be redistributed. Use a content-addressed secondary URL keyed by the pinned SHA-256 or a CID as a recovery locator. Verify the fetched or offline copy against the exact pinned SHA-256 before any extraction or repair; a URL or CID is not a substitute for this check. Refuse mismatches as `drift`. A mirror changes where the bytes come from, not the pin or its repair.
+
+Never vendor or mirror `corpus:montypython`, `corpus:cmmp`, `corpus:conte`, or Calvino prose, including in a replay bundle. The structure-only allowance covers shapes, not the source artifacts or their text.
+
 ## Citations
 
 | Pin | Supports |

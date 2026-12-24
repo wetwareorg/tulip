@@ -1,0 +1,53 @@
+{"body":{"node":"1","offered":[{"id":"tale","label":"tale"},{"id":"autopilot","label":"autopilot"},{"id":"stop","label":"stop"}]},"cites":[],"kind":"hinge","seq":1,"world":"machine"}
+{"body":"You see the options [e1].","cites":[1],"kind":"chapter","seq":2,"world":"frame"}
+{"body":{"bits":1.585,"picked":"autopilot"},"cites":[1],"kind":"choice","seq":3,"world":"human"}
+{"body":{"bits":6.375,"offered":{"domain":"19 digits over {0,1}; digit n answers node n; 0 = first, 1 = second","size":524288},"picked":"0000000000000000000"},"cites":[3],"kind":"choice","seq":4,"world":"human"}
+{"body":{"path":["1"],"seed":"reader","skill":"traverse-tale"},"cites":[4],"kind":"key","seq":5,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1"],"text":"In the beginning God created the heavens and the earth."},"cites":[5],"kind":"text","seq":6,"world":"machine"}
+{"body":{"node":"1","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"If you take your hands from the page,"},"cites":[6],"kind":"hinge","seq":7,"world":"machine"}
+{"body":"You read the incipit [e6] and see the next options [e7].","cites":[6,7],"kind":"chapter","seq":8,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"1","offered":["first","second"]},"picked":"first"},"cites":[4,7],"kind":"reflex","seq":9,"world":"machine"}
+{"body":{"path":["1","4"],"seed":"reader","skill":"traverse-tale"},"cites":[9],"kind":"key","seq":10,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4"],"text":"And God saw the light, that it was good: and God divided the light from the darkness."},"cites":[10],"kind":"text","seq":11,"world":"machine"}
+{"body":{"node":"4","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"the book goes on"},"cites":[11],"kind":"hinge","seq":12,"world":"machine"}
+{"body":"You read the incipit [e11] and see the next options [e12].","cites":[11,12],"kind":"chapter","seq":13,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"4","offered":["first","second"]},"picked":"first"},"cites":[4,12],"kind":"reflex","seq":14,"world":"machine"}
+{"body":{"path":["1","4","9"],"seed":"reader","skill":"traverse-tale"},"cites":[14],"kind":"key","seq":15,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9"],"text":"And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so."},"cites":[15],"kind":"text","seq":16,"world":"machine"}
+{"body":{"node":"9","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"by a table you wrote"},"cites":[16],"kind":"hinge","seq":17,"world":"machine"}
+{"body":"You read the incipit [e16] and see the next options [e17].","cites":[16,17],"kind":"chapter","seq":18,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"9","offered":["first","second"]},"picked":"first"},"cites":[4,17],"kind":"reflex","seq":19,"world":"machine"}
+{"body":{"path":["1","4","9","5"],"seed":"reader","skill":"traverse-tale"},"cites":[19],"kind":"key","seq":20,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5"],"text":"And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day."},"cites":[20],"kind":"text","seq":21,"world":"machine"}
+{"body":{"node":"5","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"before you knew the way,"},"cites":[21],"kind":"hinge","seq":22,"world":"machine"}
+{"body":"You read the incipit [e21] and see the next options [e22].","cites":[21,22],"kind":"chapter","seq":23,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"5","offered":["first","second"]},"picked":"first"},"cites":[4,22],"kind":"reflex","seq":24,"world":"machine"}
+{"body":{"path":["1","4","9","5","6"],"seed":"reader","skill":"traverse-tale"},"cites":[24],"kind":"key","seq":25,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6"],"text":"And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters."},"cites":[25],"kind":"text","seq":26,"world":"machine"}
+{"body":{"node":"6","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"and it answers each fork"},"cites":[26],"kind":"hinge","seq":27,"world":"machine"}
+{"body":"You read the incipit [e26] and see the next options [e27].","cites":[26,27],"kind":"chapter","seq":28,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"6","offered":["first","second"]},"picked":"first"},"cites":[4,27],"kind":"reflex","seq":29,"world":"machine"}
+{"body":{"path":["1","4","9","5","6","11"],"seed":"reader","skill":"traverse-tale"},"cites":[29],"kind":"key","seq":30,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6","11"],"text":"And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so."},"cites":[30],"kind":"text","seq":31,"world":"machine"}
+{"body":{"node":"11","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"the same each time it comes,"},"cites":[31],"kind":"hinge","seq":32,"world":"machine"}
+{"body":"You read the incipit [e31] and see the next options [e32].","cites":[31,32],"kind":"chapter","seq":33,"world":"frame"}
+{"body":{"bits":0,"heading":4,"percept":{"node":"11","offered":["first","second"]},"picked":"first"},"cites":[4,32],"kind":"reflex","seq":34,"world":"machine"}
+{"body":{"path":["1","4","9","5","6","11","11"],"seed":"reader","skill":"traverse-tale"},"cites":[34],"kind":"key","seq":35,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6","11","11"],"text":"And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so."},"cites":[35],"kind":"text","seq":36,"world":"machine"}
+{"body":{"node":"11","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"round and round one verse,"},"cites":[36],"kind":"hinge","seq":37,"world":"machine"}
+{"body":"You read the incipit [e36] and see the next options [e37].","cites":[36,37],"kind":"chapter","seq":38,"world":"frame"}
+{"body":{"bits":1,"offered":[{"id":"hold","label":"hold"},{"id":"take","label":"take"}],"picked":"take"},"cites":[4,37],"kind":"choice","seq":39,"world":"human"}
+{"body":{"bits":1,"picked":"second"},"cites":[37],"kind":"choice","seq":40,"world":"human"}
+{"body":{"path":["1","4","9","5","6","11","11","12"],"seed":"reader","skill":"traverse-tale"},"cites":[40],"kind":"key","seq":41,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6","11","11","12"],"text":"And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good."},"cites":[41],"kind":"text","seq":42,"world":"machine"}
+{"body":{"node":"12","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"until you take it back"},"cites":[42],"kind":"hinge","seq":43,"world":"machine"}
+{"body":"You read the incipit [e42] and see the next options [e43].","cites":[42,43],"kind":"chapter","seq":44,"world":"frame"}
+{"body":{"bits":1,"picked":"first"},"cites":[43],"kind":"choice","seq":45,"world":"human"}
+{"body":{"path":["1","4","9","5","6","11","11","12","15"],"seed":"reader","skill":"traverse-tale"},"cites":[45],"kind":"key","seq":46,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6","11","11","12","15"],"text":"And let them be for lights in the firmament of the heaven to give light upon the earth: and it was so."},"cites":[46],"kind":"text","seq":47,"world":"machine"}
+{"body":{"node":"15","offered":[{"id":"first","label":"first"},{"id":"second","label":"second"}],"title":"and choose where it ends."},"cites":[47],"kind":"hinge","seq":48,"world":"machine"}
+{"body":"You read the incipit [e47] and see the next options [e48].","cites":[47,48],"kind":"chapter","seq":49,"world":"frame"}
+{"body":{"bits":1,"picked":"second"},"cites":[48],"kind":"choice","seq":50,"world":"human"}
+{"body":{"path":["1","4","9","5","6","11","11","12","15","21"],"seed":"reader","skill":"traverse-tale"},"cites":[50],"kind":"key","seq":51,"world":"machine"}
+{"body":{"constraint":{"corpus":"corpus:conte","params":{},"skill":"traverse-tale"},"key":["1","4","9","5","6","11","11","12","15","21"],"text":"And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good."},"cites":[51],"kind":"text","seq":52,"world":"machine"}
+{"body":"You finish with the incipit [e52].","cites":[52],"kind":"chapter","seq":53,"world":"frame"}

@@ -1,6 +1,4 @@
-> **DEPRECATED & ARCHIVED.** This repository is deprecated as part of the wetware stack convergence onto the 7-repo **Reactor Networking Protocol** (`P == NP`, HOTL): [`catalog`](https://github.com/wetwareorg/catalog) · [`web`](https://github.com/wetwareorg/web) · [`helix`](https://github.com/wetwareorg/helix) · [`janeway`](https://github.com/wetwareorg/janeway) · [`popper`](https://github.com/wetwareorg/popper) · [`procedure`](https://github.com/wetwareorg/procedure) · [`research`](https://github.com/wetwareorg/research).
->
-> Consolidated into [`wetwareorg/popper`](https://github.com/wetwareorg/popper), which restates the writing-engine rules inline (`skills/write-conjecture.md`).
+> **Active as `[tools]narrative`.** Tulip's core is offline and local-only. [MCHU-124](https://linear.app/wetwarehq/issue/MCHU-124/coreprinciples) is a read-only principles constraint. The MIT license stays in place pending operator sign-off on any change.
 
 # tulip 🌷
 
@@ -12,7 +10,15 @@
 
 tulip is a set of documents that tell an AI agent how to write a book *with* a person, under strict rules, so that afterwards you can see exactly which parts came from the person and which came from the machine.
 
-It is a **specbase**: there is no app and no code. An agent reads these files and follows them.
+It is a **specbase** with an offline reference implementation, not a hosted app. An agent reads these files and follows them.
+
+## Quick start
+
+From the repository root, run the test suite with Python 3.12. The golden traces replay offline without optional dependencies:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
 
 ## The idea: one narrow edge
 
@@ -85,15 +91,30 @@ Then it tells you that your date was worth about 15 bits, that this kind of ques
 | [`systems/fly-autopilot.md`](systems/fly-autopilot.md) | The autopilot that walks the tale on your heading. |
 | [`frame.json`](frame.json) | The pinned sources, frame settings and autopilot envelope. |
 | [`ooc/tulip.og`](ooc/tulip.og) | A compact map of the files, for agents that follow links. |
+| [`ref/tulip.py`](ref/tulip.py) | The Python standard-library-only deterministic Engine: RFC 8785 JCS event hashing, root chaining, T1–T13 replay, meter validation, and the `.og` checksum check. |
+| [`ref/substitute_lexeme_adapter.py`](ref/substitute_lexeme_adapter.py) | Optional NLTK/`inflect` adapter. It verifies each NLTK archive against its pinned SHA-256 before extraction or unpickling. |
+| [`traces/`](traces) | Offline golden traces for `combine-lines`, `fly-autopilot`, and `substitute-lexeme`, with public-domain and permitted structure-only inputs. |
+| [`tests/test_tulip.py`](tests/test_tulip.py) | Unit and golden-trace replay tests, covering every §5 refusal code and the contract's falsification cases. |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Runs the test suite on pushes and pull requests. |
 
 **Agents** should start at `DISCLAIMER`, then [`docs/read-repository.md`](docs/read-repository.md). This README is a human overview only; where it differs from the contract, the contract is correct.
 
 ## Current status
 
-- This is a specification. Nothing runs yet.
-- The source project has no licence, so nothing from it is copied here; it is cited and pinned by commit and hash.
+- The stdlib-only [reference Engine and T1–T13 verifier](ref/tulip.py) replay three [golden traces](traces/) offline. The reference verifier accepts a fixed set of cited chapter templates so it can check claims without a model; it does not judge arbitrary prose.
+- The contract specifies an [offline trace and fork bundle](docs/follow-agent-contract.md#8-portable-trace-and-fork-bundles), with an optional `meter.json` sidecar for provenance that does not affect replay or Reader choice bits.
+- The S+n golden trace uses a small pretokenized fixture. To use the optional adapter, install NLTK and `inflect` from wheels matching the hashes in `frame.json`.
 - The Shakespeare text in the source has a typing error that merges three lines into one; tulip records a repair (see [`docs/pin-sources.md`](docs/pin-sources.md)).
 - If you edit `ooc/tulip.og`, recompute its checksum: sha256 of the file without its `checksum:` line.
+
+## Org boundaries & kill gate
+
+- [`wetwareorg/tulip`](https://github.com/wetwareorg/tulip) owns the human–machine writing frame, Oulipo procedures, and portable narrative trace format.
+- [`wetwareorg/popper`](https://github.com/wetwareorg/popper) owns conjecture writing and keeps its inline writing-engine rules pinned to `tulip@a2b9560`.
+- [`wetwareorg/verifier`](https://github.com/wetwareorg/verifier) owns the universal CPU verification kernel. It may call Tulip later; Tulip does not duplicate it.
+- [`wetwareorg/reactor`](https://github.com/wetwareorg/reactor) owns the WET-189 core hardware vessel and is ring-fenced from this work.
+
+No web UI or networked endpoint until the deterministic Engine and T1–T13 replay verifier pass CI and at least one real human-Reader trace records choice bits, Narrator token counts, and CPU cost.
 
 ## Glossary
 
