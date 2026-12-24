@@ -12,6 +12,14 @@ tulip is a set of documents that tell an AI agent how to write a book *with* a p
 
 It is a **specbase** with an offline reference implementation, not a hosted app. An agent reads these files and follows them.
 
+## Quick start
+
+From the repository root, run the test suite with Python 3.12. The golden traces replay offline without optional dependencies:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
 ## The idea: one narrow edge
 
 Picture two worlds with a thin wall between them.
@@ -83,14 +91,19 @@ Then it tells you that your date was worth about 15 bits, that this kind of ques
 | [`systems/fly-autopilot.md`](systems/fly-autopilot.md) | The autopilot that walks the tale on your heading. |
 | [`frame.json`](frame.json) | The pinned sources, frame settings and autopilot envelope. |
 | [`ooc/tulip.og`](ooc/tulip.og) | A compact map of the files, for agents that follow links. |
+| [`ref/tulip.py`](ref/tulip.py) | The Python standard-library-only deterministic Engine: RFC 8785 JCS event hashing, root chaining, T1–T13 replay, meter validation, and the `.og` checksum check. |
+| [`ref/substitute_lexeme_adapter.py`](ref/substitute_lexeme_adapter.py) | Optional NLTK/`inflect` adapter. It verifies each NLTK archive against its pinned SHA-256 before extraction or unpickling. |
+| [`traces/`](traces) | Offline golden traces for `combine-lines`, `fly-autopilot`, and `substitute-lexeme`, with public-domain and permitted structure-only inputs. |
+| [`tests/test_tulip.py`](tests/test_tulip.py) | Unit and golden-trace replay tests, covering every §5 refusal code and the contract's falsification cases. |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Runs the test suite on pushes and pull requests. |
 
 **Agents** should start at `DISCLAIMER`, then [`docs/read-repository.md`](docs/read-repository.md). This README is a human overview only; where it differs from the contract, the contract is correct.
 
 ## Current status
 
 - The stdlib-only [reference Engine and T1–T13 verifier](ref/tulip.py) replay three [golden traces](traces/) offline. The reference verifier accepts a fixed set of cited chapter templates so it can check claims without a model; it does not judge arbitrary prose.
-- Run the falsification suite with `python3 -m unittest discover -s tests -v`. CI runs the same suite on pushes and pull requests.
-- The replay inputs contain public-domain excerpts and permitted structure only, not upstream code or copyrighted prose. The S+n golden trace uses a small pretokenized fixture; the [optional adapter](ref/substitute_lexeme_adapter.py) verifies NLTK archive hashes before loading model data. Install optional tools from wheels matching the hashes in `frame.json`.
+- The contract specifies an [offline trace and fork bundle](docs/follow-agent-contract.md#8-portable-trace-and-fork-bundles), with an optional `meter.json` sidecar for provenance that does not affect replay or Reader choice bits.
+- The S+n golden trace uses a small pretokenized fixture. To use the optional adapter, install NLTK and `inflect` from wheels matching the hashes in `frame.json`.
 - The Shakespeare text in the source has a typing error that merges three lines into one; tulip records a repair (see [`docs/pin-sources.md`](docs/pin-sources.md)).
 - If you edit `ooc/tulip.og`, recompute its checksum: sha256 of the file without its `checksum:` line.
 
