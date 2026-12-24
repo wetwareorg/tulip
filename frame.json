@@ -92,6 +92,13 @@
       "status": "structure-only",
       "field": "Corpus.poems"
     },
+    "corpus:reference-lexicon": {
+      "url": "traces/lexicon.json",
+      "digest": "sha256:8e4d262088ab02cac963386ebd950a2d43ebd6a90ac26d423000f5f019df05b9",
+      "shape": "lexicon",
+      "licence": "public-domain",
+      "status": "admit"
+    },
     "corpus:conte": {
       "url": "https://raw.githubusercontent.com/Princeton-CDH/digital-oulipo/ef9ef320457837df8028188117a8568a56f796bb/Annex4/Conte2.py",
       "digest": "sha256:d8adb593607c9cff181c63ee735e7e9aeb4ba9afaabfc057531a2eb57936320b",
@@ -109,17 +116,44 @@
       "labels": ["Take the first way", "Take the second way"]
     }
   },
+  "reference_inputs": {
+    "corpus:shakespeare-sonnets": {
+      "path": "traces/sonnets.json",
+      "digest": "sha256:4392671e285974af4abbf33197d441d3c123aaaa813c738d1a3dbba72209649a",
+      "source_digest": "sha256:0936dd94ed52db32eccaf2571f8fea51df64955b449a113b0853b7b3f6377576"
+    },
+    "corpus:conte": {
+      "path": "traces/graph.json",
+      "digest": "sha256:3e89ae7cc725b1b6950e8edafa59452773ffab74babc55969c401689dd9a9954",
+      "source_digest": "sha256:d8adb593607c9cff181c63ee735e7e9aeb4ba9afaabfc057531a2eb57936320b"
+    },
+    "corpus:kjv": {
+      "path": "traces/verses.json",
+      "digest": "sha256:70de2a9d244ad9617c4e0a757c6c8fac1f2dd2f7ff750a88a963412a3dd699fb",
+      "source_digest": "sha256:ef4a0a6f3bf7254c2304a0d7b577200f2b13c5c37c9bb5c28875e4017bbf14e9"
+    },
+    "corpus:raven": {
+      "path": "traces/raven.json",
+      "digest": "sha256:464912d169e9a3f70bc1fb8de0f4d9e6a452f8d93f7bddee51ab2c59c1536ac4",
+      "source_digest": "sha256:944e8e8cdb06642bc2e140c4a2753c43d65fc1e4fc3186a6d07fe66e2305f49f"
+    }
+  },
   "tools": {
     "substitute-lexeme": {
       "nltk": "3.8.1",
       "inflect": "7.0.0",
-      "tokenizer": {"call": "nltk.word_tokenize", "data": "tokenizers/punkt.zip", "digest": "sha256:51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec"},
-      "tagger": {"call": "nltk.pos_tag", "data": "taggers/averaged_perceptron_tagger.zip", "digest": "sha256:e1f13cf2532daadfd6f3bc481a49859f0b8ea6432ccdcd83e6a49a5f19008de9"},
-      "lemmatizer": {"call": "WordNetLemmatizer().lemmatize(w) if that lemma ends with 'e', else PorterStemmer().stem(w)", "data": "corpora/wordnet.zip", "digest": "sha256:cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"},
+      "wheels": {
+        "nltk": "sha256:fd5c9109f976fa86bcadba8f91e47f5e9293bd034474752e92a520f81c93dda5",
+        "inflect": "sha256:9544afed6182176e43955c44b1acdaed30f9b2b56c16d1fc5b222d98218b546e"
+      },
+      "tokenizer": {"call": "nltk.word_tokenize", "data": "tokenizers/punkt.zip", "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/tokenizers/punkt.zip", "digest": "sha256:51c3078994aeaf650bfc8e028be4fb42b4a0d177d41c012b6a983979653660ec"},
+      "tagger": {"call": "nltk.pos_tag", "data": "taggers/averaged_perceptron_tagger.zip", "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/taggers/averaged_perceptron_tagger.zip", "digest": "sha256:e1f13cf2532daadfd6f3bc481a49859f0b8ea6432ccdcd83e6a49a5f19008de9"},
+      "lemmatizer": {"call": "WordNetLemmatizer().lemmatize(w) if that lemma ends with 'e', else PorterStemmer().stem(w)", "data": "corpora/wordnet.zip", "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip", "digest": "sha256:cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"},
       "plural": {"call": "inflect.engine().plural"}
     }
   },
   "frame": {
+    "birthday": {"min_year": 1900, "max_year": 2026},
     "max_incipits": 10,
     "person": "second",
     "tense": "present",
@@ -140,5 +174,9 @@
     "control": ["hold", "take"],
     "take_bits": 1
   },
-  "traces": {}
+  "traces": {
+    "combine-lines-birthday.jsonl": "afe4583e2bfc47c78305bdb670057f73e9854294cc61d2c2b4111d5e473d967b",
+    "fly-autopilot-flight.jsonl": "271345bbeae715a8ea9c80dd5b9dbd3b2b932c0db1246cc3d6783791edda6f43",
+    "substitute-lexeme-slice.jsonl": "1c5124f5f0ea1cad1182a34b14c64c476fd836cb2d19c43a4b725724a3bfe84c"
+  }
 }

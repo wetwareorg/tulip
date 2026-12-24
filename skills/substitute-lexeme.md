@@ -71,12 +71,12 @@ for each (w, tag(w)) in pos_tag(T), in order:
 ```
 
 - The source adds each text noun to the lexicon before shifting, so a noun always has an index. tulip keeps this.
-- The source clamps at the last entry instead of wrapping round. tulip keeps the clamp and records it in the `text` event, because a clamped noun is a selection made by the rule, not by `n`.
+- The source clamps at the last entry instead of wrapping round. When a shift would pass the last entry, tulip records the noun's zero-based index in `word_tokenize(source text)` in the `text` event's `clamped` list, because a clamped noun is a selection made by the rule, not by `n`.
 - The source tags the lexicon one word at a time out of a case-insensitive sort, and tags the text only after lower-casing it and dropping non-alphabetic tokens. Both inputs change the tags, so tulip tags exactly `W` and `T`; tagging the running text instead breaks T8 (`drift`).
 - The source prints one lower-case word per line and loses the rest. tulip emits the `T` words in lower case at their places in the source text and restores the dropped non-alphabetic tokens and the whitespace between tokens unchanged, so punctuation and line breaks survive.
 - The source accepts any integer `n`; a negative `n` can make `word_index + n` negative, which Python reads from the end of the lexicon. tulip refuses `n < 1` (`bad_key`).
 - Lexicon option 5 of the source, `/usr/share/dict/words`, is whatever file the host has; it is not a corpus at the pin and is refused (`unpinned`). Option 2 opens `King_James_Bible.txt`, which is not in the repository; the file at the pin is `King_James_Bible copy.txt`, pinned as `corpus:kjv`.
-- Key space: `1 ≤ n < |L|`. Offered as a choice, `bits = log2(number of offered offsets)`; the classic offer is the single value 7, worth 0 bits.
+- Key space: `1 ≤ n < |L|`. Offered offsets use the choice-bit rule in contract §2; the classic offer is the single value 7, worth 0 bits.
 
 ## Citations
 
