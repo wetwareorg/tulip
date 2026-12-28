@@ -83,6 +83,7 @@ Then it tells you that your date was worth about 15 bits, that this kind of ques
 | [`systems/compose-frame.md`](systems/compose-frame.md) | The writing frame that runs them with a Reader. |
 | [`docs/distil-type-i.md`](docs/distil-type-i.md) | What a Type I (reactive) machine may and may not do. |
 | [`systems/fly-autopilot.md`](systems/fly-autopilot.md) | The autopilot that walks the tale on your heading. |
+| [`systems/init-director.md`](systems/init-director.md) | Per-scene Sobol QMC `DIRECTOR 🎛️` (`quantitative \| categorical`, 0 bits). |
 | [`frame.json`](frame.json) | The pinned sources, frame settings and autopilot envelope. |
 | [`ooc/tulip.og`](ooc/tulip.og) | A compact map of the files, for agents that follow links. |
 
@@ -108,6 +109,7 @@ Then it tells you that your date was worth about 15 bits, that this kind of ques
 | **Clinamen** | A swerve: a key the machine picked at random, declared as such. |
 | **Heading** | The table you give the autopilot: one way for each fork of the tale. |
 | **Reflex** | One fork answered by the autopilot from your heading. Worth 0 bits. |
+| **Director** | Per-scene Sobol QMC clinamen over quantitative and categorical dials. Worth 0 bits. |
 
 ## Licence
 

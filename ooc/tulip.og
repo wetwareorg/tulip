@@ -1,11 +1,11 @@
 ::meta
 title: tulip route and file index
-version: 2
-updated: 2026-11-25
+version: 3
+updated: 2026-12-28
 domain: tulip|writing-frame|oulipo|cybernetics
 scope: all
 governs: docs/follow-agent-contract.md
-checksum: sha256:a03b65c54de8c95def320a6ffdb0b03c3e859569f9d7ba7184fb1269c48ae1eb
+checksum: sha256:87a33e6bd3fa740261735282067a64f296759b96195a0e96b91568e967583627
 ::end
 
 ::schema
@@ -25,6 +25,7 @@ traverse | skill | engine | 1.00 | queneau, conte, graph, illusory-choice, path
 compose | system | narrator | 1.00 | calvino, second-person, incipit, hinge, title-sentence, replay
 typei | stage | all | 1.00 | type-i, reactive, present-percept, fixed-table, no-memory, envelope, zero-bit-reflex
 autopilot | system | engine | 1.00 | heading, reflex, hold, take, self-loop, flights, hand-back
+director | system | engine | 1.00 | sobol, qmc, joe-kuo, owen-scramble, blake3, quantitative, categorical, scene-init, zero-bit-clinamen
 stop | assertion | all | 1.00 | frame-ends, last-chapter-frame
 __changelog | meta | all | 1.00 | changes, version
 ::end
@@ -43,7 +44,7 @@ Read DISCLAIMER before any node.
 
 ::node [id=contract type=stage confidence=1.00 scope=all updated=2026-11-25]
 ::dense
-reader|engine|narrator|autopilot|edge-bits|trace-root|closed-loop|pure-chance|reflex|T1-T13
+reader|engine|narrator|autopilot|director|edge-bits|trace-root|closed-loop|pure-chance|reflex|T1-T14
 ::end
 ::full
 Load docs/follow-agent-contract.md.
@@ -53,6 +54,7 @@ Load docs/follow-agent-contract.md.
 ->[:precedes] pins
 ->[:precedes] compose
 ->[:precedes] typei
+->[:precedes] director
 ::end
 ::end
 
@@ -152,21 +154,36 @@ Load systems/fly-autopilot.md and frame.json autopilot.
 ::end
 ::end
 
+::node [id=director type=system confidence=1.00 scope=engine updated=2026-12-28]
+::dense
+sobol-qmc|new-joe-kuo-6.21201|owen-burley-32|blake3-seed|quantitative|categorical|0-bits|T14
+::end
+::full
+Load systems/init-director.md and frame.json director.
+::end
+::edges
+->[:requires] systems/init-director.md
+->[:requires] frame.json
+->[:composes] compose
+::end
+::end
+
 ::node [id=stop type=assertion confidence=1.00 scope=all updated=2026-11-25]
 ::dense
 stop|frame-ends
 ::end
 ::assertion
 trigger: after [compose]
-check: terminal OR incipits = 10 OR picked = "stop"; last chapter world = frame; T1-T13
+check: terminal OR incipits = 10 OR picked = "stop"; last chapter world = frame; T1-T14
 on-pass: halt
 on-fail: ->[:requires] contract
 ::end
 ::end
 
-::node [id=__changelog type=meta confidence=1.00 scope=all updated=2026-11-25]
+::node [id=__changelog type=meta confidence=1.00 scope=all updated=2026-12-28]
 ::dense
 v1|2026-11-25|initial specbase (WET-137)
 v2|2026-11-25|Type I autopilot, reflex, T13; source residuals patched (WET-134, WET-135, WET-137)
+v3|2026-12-28|Sobol QMC Scene Director, director clinamen, T14 (WET-198)
 ::end
 ::end
