@@ -14,7 +14,7 @@ This is the meta-program. It runs a Calvino frame around the three Oulipian skil
   "reads": ["frame.json", "skills/*.md", "choice events from a person"],
   "writes": ["one trace (JSON Lines, append only)"],
   "must": ["frame first and last", "wait for the Reader at every hinge, unless a heading is in force there", "narrate only the trace", "count the bits"],
-  "check": ["T1-T13"]
+  "check": ["T1-T14"]
 }
 ```
 
@@ -25,6 +25,7 @@ This is the meta-program. It runs a Calvino frame around the three Oulipian skil
 - ← [../skills/traverse-tale.md](../skills/traverse-tale.md)
 - ← [../docs/follow-agent-contract.md](../docs/follow-agent-contract.md)
 - ← [fly-autopilot.md](fly-autopilot.md)
+- ← [init-director.md](init-director.md)
 
 ## Composition
 
@@ -35,6 +36,7 @@ frame = "the Narrator: chapter events, second person, present tense"
 spine = "skills/traverse-tale.md, or a flat sequence of hinges"
 stop = "terminal node | ten incipits | the Reader picks stop"
 autopilot = "systems/fly-autopilot.md: reflexes at tale hinges under a Reader heading"
+director = "systems/init-director.md: per-scene Sobol QMC clinamen (quantitative | categorical, 0 bits)"
 ```
 
 ## Indications
@@ -96,6 +98,7 @@ PROGRAM compose-frame(reader) {
       value := ASK reader (Domain choice, cites choice);  # world: human, a second edge event
       IF value outside its domain THEN REFUSE bad_key; offer the hinge again;
     key  := derive(skill, choices since last text, including value); # world: machine, pure
+    director := INIT_DIRECTOR(seed, incipits);           # systems/init-director.md, 0 bits, T14
     text := engine(constraint, key);                     # world: machine, pure
       REFUSE first failing code in contract §5;
     hinge := next out-edges, or next offered skills;     # the incipit breaks off here
@@ -113,7 +116,7 @@ PROGRAM compose-frame(reader) {
     };
   };
 
-  CHECK T1-T13; SEAL root;
+  CHECK T1-T14; SEAL root;
 }
 ```
 
@@ -169,6 +172,7 @@ replay(trace):
     root := frame.root_empty
     for e in trace: root := hex(sha256(root || ehash(e)))         # T11
     for each key event: re-derive from its cited choices          # T6
+    for each director event: re-evaluate Sobol(seed, index)       # T14, drift
     for each text event: re-run engine(constraint, key); compare bytes   # T8, drift
     for each chapter: every [eN] exists and says what the chapter says     # T9, invention
     between text events: at least one choice                       # T7, closed_loop

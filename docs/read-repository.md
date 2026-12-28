@@ -23,6 +23,7 @@ tulip is a cybernetic writing engine. It is a specbase: an agent reads these fil
 - → [follow-agent-contract.md](follow-agent-contract.md)
 - → [distil-type-i.md](distil-type-i.md)
 - → [../systems/fly-autopilot.md](../systems/fly-autopilot.md)
+- → [../systems/init-director.md](../systems/init-director.md)
 
 ## Route
 
@@ -35,6 +36,7 @@ Read `DISCLAIMER` before any node. Then take the first row that covers the task 
 | Build a poem from a key over a line matrix | contract → `skills/combine-lines.md` |
 | Walk a branching tale | contract → `skills/traverse-tale.md` |
 | Let the book walk a tale on a heading the Reader sets (Type I autopilot) | contract → `docs/distil-type-i.md` → `systems/fly-autopilot.md` |
+| Initialise per-scene quantitative/categorical Director dials via Sobol QMC | contract → `systems/init-director.md` |
 | Decide whether a behaviour is Type I (reactive) | `docs/distil-type-i.md` |
 | Check whether a corpus may be used | `docs/pin-sources.md` |
 | Audit or replay a finished trace | contract §7 → `systems/compose-frame.md` §Replay |
@@ -61,6 +63,8 @@ flowchart LR
     I --> A[fly-autopilot]
     T --> A
     A --> F
+    C --> DR[init-director]
+    DR --> F
 ```
 
 ## Licence

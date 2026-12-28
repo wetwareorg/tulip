@@ -13,8 +13,8 @@ tulip writes at the edge between two worlds. In the human world a Reader chooses
   "role": "define the two worlds, the edge, the trace, flow laws, refusals and predicates",
   "reads": ["DISCLAIMER", "frame.json", "ooc/tulip.og"],
   "writes": [],
-  "must": ["every loop passes through the Reader", "the Engine never chooses", "the Reader never writes text", "the Narrator only narrates the trace", "the Autopilot only reflexes under a Reader heading", "append only", "match codes, not prose"],
-  "check": ["T1-T13"]
+  "must": ["every loop passes through the Reader", "the Engine never chooses", "the Reader never writes text", "the Narrator only narrates the trace", "the Autopilot only reflexes under a Reader heading", "the Director only evaluates declared Sobol QMC axes at 0 bits", "append only", "match codes, not prose"],
+  "check": ["T1-T14"]
 }
 ```
 
@@ -28,6 +28,7 @@ tulip writes at the edge between two worlds. In the human world a Reader chooses
 - → [../systems/compose-frame.md](../systems/compose-frame.md)
 - → [distil-type-i.md](distil-type-i.md)
 - → [../systems/fly-autopilot.md](../systems/fly-autopilot.md)
+- → [../systems/init-director.md](../systems/init-director.md)
 
 ## Composition
 
@@ -37,6 +38,7 @@ index = "ooc/tulip.og"           # ObjectGraph traversal index
 skills = ["skills/substitute-lexeme.md", "skills/combine-lines.md", "skills/traverse-tale.md"]
 system = "systems/compose-frame.md"
 autopilot = "systems/fly-autopilot.md"  # Type I reflexes under a Reader heading; docs/distil-type-i.md
+director = "systems/init-director.md"   # per-scene Sobol QMC clinamen (quantitative | categorical, 0 bits)
 store = "one trace per frame"    # JSON Lines, append only, root-chained (§3)
 ```
 
@@ -62,6 +64,7 @@ store = "one trace per frame"    # JSON Lines, append only, root-chained (§3)
 | **Engine** | machine | runs one skill on one pinned corpus with one key | chooses, samples, edits a corpus |
 | **Narrator** | frame | writes second-person frame chapters from the trace | invents an event, decides for the Reader |
 | **Autopilot** | machine | answers one `traverse-tale` hinge from the Reader's heading (a reflex) | remembers, counts, plans, learns, or flies a hinge outside its envelope |
+| **Director** | machine | initialises declared Sobol QMC dials (`quantitative \| categorical`) on each Scene Init | chooses for the Reader, counts Reader bits, or draws unseeded randomness |
 
 The Narrator is an agent. The Engine is the same agent following a skill exactly. The Autopilot is the same agent following `systems/fly-autopilot.md` exactly; it is a Type I machine (`docs/distil-type-i.md`). The Reader is a person; an agent may not play the Reader (`self_choice`).
 
@@ -87,6 +90,8 @@ Hinge      = { title: String, node?: String, offered: [Option] }  # where an inc
 Heading    = Choice with picked = a table over the envelope's nodes   # frame.json autopilot.heading
 Percept    = { node: String, offered: [String] }                   # one hinge, nothing else
 Reflex     = { percept: Percept, heading: seq, picked: String, bits: 0 }  # table(percept)
+Director   = { schema: String, seed: String, scrambled: Boolean, sceneIndex: Integer,
+               sobolStartIndex: Integer, scene: Object, shots: [Object], bits: 0 }  # Sobol QMC clinamen
 Event      = { seq, world: "human" | "machine" | "frame", kind, body, cites: [seq] }
 Trace      = [Event]                                               # append only
 Frame      = chapters(Trace)                                       # what the Reader reads
@@ -98,6 +103,7 @@ Frame      = chapters(Trace)                                       # what the Re
 | `machine` | `hinge` | `Hinge` | the text event it ends, or none for the first |
 | `human` | `choice` | `Choice` | the hinge it answers |
 | `machine` | `reflex` | `Reflex` | the heading in force and the hinge it answers |
+| `machine` | `director` | `Director` (`bits: 0`) | the scene init event it accompanies |
 | `machine` | `key` | `Key` with `seed: "reader"` or `seed: "machine"` | the choices or reflex it derives from |
 | `machine` | `text` | `{ constraint, key, text }` | the key event |
 
@@ -108,6 +114,7 @@ Frame      = chapters(Trace)                                       # what the Re
 - `edge(trace) = Σ bits(choice)`. `rule(trace)` is the selection fixed by the constraints. A Text is fully explained when every selection it makes is in one of the two.
 - A `key` with `seed: "machine"` (the source's `computer_sonnet`, from `uuid1`) is allowed only when declared. It carries 0 Reader bits, and the Narrator names it as a clinamen: a swerve the Reader did not make.
 - A `reflex` carries 0 bits. The Reader's bits for a flight are the heading's, counted once, as `log2` of the distinct flights the offered headings give (`systems/fly-autopilot.md`).
+- A `director` event carries 0 bits. It is a declared Sobol QMC clinamen (`systems/init-director.md`): every quantitative and categorical dial is a pure function of `(schema, seed, index)` and replays identically under T8 and T14.
 - Ashby's law of requisite variety bounds the frame: a Text cannot vary more than `edge + rule` lets it. A frame whose texts vary more than that has a hidden source of choice (`pure_chance`).
 
 ## §3 Algebra
@@ -206,6 +213,7 @@ Agents match on codes, never on message text. Refuse with the first failing code
 | T11 | the trace root follows §3 |
 | T12 | `edge + rule` explains every selection (no `pure_chance`) |
 | T13 | every `reflex` is `table(percept)` of the heading in force, inside the envelope, with no Reader choice at its hinge before it, and carries 0 bits |
+| T14 | every `director` event has `world: "machine"`, `bits: 0`, and its quantitative/categorical dials reproduce identically from `(schema, seed, sobolStartIndex)` under Sobol QMC (`systems/init-director.md`) |
 
 ## Citations
 

@@ -140,5 +140,15 @@
     "control": ["hold", "take"],
     "take_bits": 1
   },
+  "director": {
+    "technique": "sobol-qmc",
+    "direction_numbers": "new-joe-kuo-6.21201",
+    "max_dimensions": 32,
+    "scramble": "owen-burley-32",
+    "seed_hash": "blake3",
+    "bits": 0,
+    "axes": ["quantitative", "categorical"],
+    "schemas": ["tulip.staging.v1", "tulip.scene.v1", "tulip.fallback.v1"]
+  },
   "traces": {}
 }
